@@ -1,29 +1,17 @@
 // Controller と TempAverage のテスト（PC上で実行する）
-//   make -C test
-#include <cstdio>
+//   pio test -e native
+#include <unity.h>
+
 #include <vector>
 
-#include "../firmware/Controller.h"
-#include "../firmware/TempAverage.h"
+#include "Controller.h"
+#include "TempAverage.h"
 
-static int g_failed = 0;
-static int g_checks = 0;
-
-#define CHECK(cond)                                                    \
-  do {                                                                 \
-    g_checks++;                                                        \
-    if (!(cond)) {                                                     \
-      g_failed++;                                                      \
-      std::printf("  FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond);    \
-    }                                                                  \
-  } while (0)
-
+#define CHECK(cond) TEST_ASSERT_TRUE(cond)
 #define TEST(name) static void name()
-#define RUN(name)                      \
-  do {                                 \
-    std::printf("%s\n", #name);        \
-    name();                            \
-  } while (0)
+
+void setUp() {}
+void tearDown() {}
 
 constexpr uint32_t kMin = 60UL * 1000UL;
 
@@ -219,20 +207,20 @@ TEST(average_waits_for_three_and_skips_invalid) {
 }
 
 int main() {
-  RUN(sends_on_and_off_once_each);
-  RUN(resends_on_when_temperature_does_not_rise_and_stops_at_two);
-  RUN(no_resend_when_temperature_rose);
-  RUN(resends_on_when_back_to_15_after_warming_up);
-  RUN(resends_off_when_temperature_does_not_drop);
-  RUN(manual_off_pauses_auto_on_for_8_hours);
-  RUN(manual_heat_on_is_not_overridden_while_cold);
-  RUN(manual_cooling_stops_auto_control);
-  RUN(sensor_error_sends_off_except_in_manual_mode);
-  RUN(sensor_error_recovers_to_previous_or_manual_state);
-  RUN(failures_reset_after_a_good_reading);
-  RUN(restore_restarts_pause_from_boot);
-  RUN(millis_wraparound_is_handled);
-  RUN(average_waits_for_three_and_skips_invalid);
-  std::printf("\n%d checks, %d failed\n", g_checks, g_failed);
-  return g_failed == 0 ? 0 : 1;
+  UNITY_BEGIN();
+  RUN_TEST(sends_on_and_off_once_each);
+  RUN_TEST(resends_on_when_temperature_does_not_rise_and_stops_at_two);
+  RUN_TEST(no_resend_when_temperature_rose);
+  RUN_TEST(resends_on_when_back_to_15_after_warming_up);
+  RUN_TEST(resends_off_when_temperature_does_not_drop);
+  RUN_TEST(manual_off_pauses_auto_on_for_8_hours);
+  RUN_TEST(manual_heat_on_is_not_overridden_while_cold);
+  RUN_TEST(manual_cooling_stops_auto_control);
+  RUN_TEST(sensor_error_sends_off_except_in_manual_mode);
+  RUN_TEST(sensor_error_recovers_to_previous_or_manual_state);
+  RUN_TEST(failures_reset_after_a_good_reading);
+  RUN_TEST(restore_restarts_pause_from_boot);
+  RUN_TEST(millis_wraparound_is_handled);
+  RUN_TEST(average_waits_for_three_and_skips_invalid);
+  return UNITY_END();
 }
