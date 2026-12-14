@@ -1,0 +1,7 @@
+# zizmor の設定
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "k20042kamiya/*": ref-pin # 自分の共通ワークフローはタグ（@v1）でよい
+        "*": hash-pin # それ以外は actions/* も含めて SHA 固定

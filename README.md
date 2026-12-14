@@ -57,6 +57,15 @@ pio device monitor       # シリアル（115200bps）
 pio test -e native
 ```
 
+## CI
+
+main 向けの PR と main へのマージで、GitHub Actions が次を実行します（`.github/workflows/ci.yml`）。中身は共通ワークフロー [k20042kamiya/ci-workflows](https://github.com/k20042kamiya/ci-workflows) です。
+
+- テスト（`pio test -e native`）と、実機向けのビルド（`pio run`）。RAM とフラッシュの使用量はジョブのサマリーに出ます
+- ワークフローの検査（actionlint、zizmor）と、秘密情報の混入チェック（gitleaks）
+
+main は CI が通らないとマージできません。
+
 ## 実機で確かめる前に
 
 - `lib/config/config.h` の `kSharpModel` は仮の値（A907）です。設計書の開発ステップ3で純正リモコンの信号を読み、モデルを特定してから変えてください
