@@ -1,0 +1,9 @@
+# Wi-Fiのパスワードや証明書（将来用）
+secrets.h
+
+# ビルド成果物（PlatformIO）
+.pio/
+
+# エディタ・OS
+.vscode/
+.DS_Store
